@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd template for running /designjobsearch on a daily schedule (macOS only).
+
+  This file is a TEMPLATE — {{PLACEHOLDERS}} must be filled in before it will work.
+  /designjobsearch's onboarding fills these in for you and tells you exactly where
+  to save the result and what commands to run to activate it. Don't load this
+  template file directly.
+
+  Placeholders:
+    {{REPO_DIR}} — absolute path to this repo, e.g. /Users/you/ai-job-search-agent
+    {{HOUR}}     — 0-23, 24-hour local time
+    {{MINUTE}}   — 0-59
+
+  What this does once activated: every day at HOUR:MINUTE local time, launchd runs
+  scripts/run_daily_search.sh, which invokes `claude -p "/designjobsearch"` with
+  --dangerously-skip-permissions so the whole pipeline (discover, evaluate, fill,
+  submit) can run with nobody at the keyboard. Real applications can get submitted
+  to real companies with zero review. Only activate this once you've watched the
+  pipeline run correctly yourself and you trust preferences.json's
+  daily_application_target and automatic_submission_mode to be exactly what you want.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.aijobsearch.schedule</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>{{REPO_DIR}}/scripts/run_daily_search.sh</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>{{HOUR}}</integer>
+        <key>Minute</key>
+        <integer>{{MINUTE}}</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>{{REPO_DIR}}/data/run_logs/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>{{REPO_DIR}}/data/run_logs/launchd.err.log</string>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

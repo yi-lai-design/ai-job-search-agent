@@ -1,0 +1,20 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# This repo now holds the real user's personal data (resume, portfolio, application history),
+# not the placeholder "Jordan Ellis" persona it started with — none of it is safe for a public
+# remote, so it's excluded here:
+profile/portfolio/raw/*
+!profile/portfolio/raw/README.md
+profile/portfolio/projects.json
+profile/resume.*
+profile/profile.json
+profile/preferences.json
+profile/linkedin.*
+jobs/discovered/*.json
+jobs/shortlisted/*.json
+jobs/applied/*.json
+applications/*.json
+data/applications.json
+data/run_logs/*

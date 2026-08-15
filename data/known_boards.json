@@ -1,0 +1,6 @@
+{
+  "_comment": "Cache of known ATS board tokens, so job-discovery doesn't re-discover the same companies via WebSearch on every run. Populated during the milestone demo by verifying each token resolves against its public API.",
+  "greenhouse": ["figma", "airbnb", "asana", "webflow"],
+  "lever": [],
+  "ashby": []
+}
